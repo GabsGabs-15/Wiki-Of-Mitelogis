@@ -1,0 +1,8 @@
+ CREATE TABLE mensagens (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sala VARCHAR(100) NOT NULL,
+  usuario_id INT NOT NULL,
+  texto VARCHAR(500) NOT NULL,
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX (sala, id)
+);
