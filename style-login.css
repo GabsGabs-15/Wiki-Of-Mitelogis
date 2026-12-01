@@ -1,0 +1,50 @@
+body {
+  display: grid;
+  place-items: center;
+}
+
+.auth-painel {
+  display: grid;
+  gap: 1.75rem;
+  width: min(100%, 26rem);
+}
+.auth-painel header { text-align: center; }
+.auth-painel h1 { margin: 0; font-size: 2rem; }
+
+.emblema {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  border: 1px solid var(--ouro);
+  border-radius: 50%;
+  font: 700 2rem var(--titulo);
+  color: var(--ouro);
+  box-shadow: 0 0 0 5px var(--egeu-fundo), 0 0 0 6px var(--bronze);
+}
+
+.auth-painel .cartao { display: grid; gap: 1rem; }
+.auth-painel .cartao p { margin: 0; }
+.auth-painel .cartao button,
+.auth-painel .cartao .botao { width: 100%; margin-top: .5rem; }
+
+label {
+  display: grid;
+  gap: .35rem;
+  font-size: 1.1rem;
+  color: var(--marmore-suave);
+}
+.dica { font-size: .95rem; }
+
+.auth-rodape {
+  display: grid;
+  gap: .75rem;
+  justify-items: center;
+  text-align: center;
+}
+.auth-rodape p {
+  margin: 0;
+  font: italic 400 1.15rem/1.4 var(--texto);
+  color: var(--marmore-suave);
+}

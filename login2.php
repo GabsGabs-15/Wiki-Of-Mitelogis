@@ -1,52 +1,40 @@
 <?php
-session_start();
+declare(strict_types=1);
+
+require __DIR__ . '/config.php';
+iniciarSessao();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: login.html');
     exit;
 }
 
-$email = trim($_POST['email'] ?? '');
-$senha = $_POST['senha'] ?? '';
+$email = mb_strtolower(trim((string)($_POST['email'] ?? '')));
+$senha = (string)($_POST['senha'] ?? '');
 
 if ($email === '' || $senha === '') {
-    exit('Preencha e-mail e senha. <a href="login.html">Voltar</a>');
+    resposta(400, 'Ω', 'Preencha todos os campos', ['Informe e-mail e senha.'], 'login.html', 'Voltar');
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    exit('E-mail inválido. <a href="login.html">Voltar</a>');
+    resposta(400, 'Ω', 'E-mail inválido', ['Confira o e-mail digitado.'], 'login.html', 'Voltar');
 }
-
-$host    = 'localhost';
-$banco   = 'meu_banco';
-$usuario = 'root';
-$senhaDb = '';
 
 try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$banco;charset=utf8mb4",
-        $usuario,
-        $senhaDb,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
-} catch (PDOException $e) {
-    exit('Erro ao conectar ao banco de dados.');
+    $pdo  = conectar();
+    $stmt = $pdo->prepare('SELECT id, usuario, senha_hash FROM usuarios WHERE email = :email LIMIT 1');
+    $stmt->execute([':email' => $email]);
+    $user = $stmt->fetch();
+} catch (PDOException $ex) {
+    resposta(500, 'Ω', 'Erro no servidor', ['Não foi possível acessar o banco de dados.'], 'login.html', 'Voltar');
 }
 
-
-$stmt = $pdo->prepare('SELECT id, usuario, senha FROM usuarios WHERE email = :email LIMIT 1');
-$stmt->execute([':email' => $email]);
-$user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-
-if ($user && hash_equals($user['senha'], $senha)) {
+if ($user && password_verify($senha, $user['senha_hash'])) {
     session_regenerate_id(true);
-    $_SESSION['usuario_id']   = $user['id'];
+    $_SESSION['usuario_id']   = (int)$user['id'];
     $_SESSION['usuario_nome'] = $user['usuario'];
-
-    header('Location: painel.php'); 
+    header('Location: perfil.php');
     exit;
 }
 
-exit('E-mail ou senha incorretos. <a href="login.html">Tentar de novo</a>');
-
+resposta(401, 'Ω', 'Não foi possível entrar', ['E-mail ou senha incorretos.'], 'login.html', 'Tentar de novo');

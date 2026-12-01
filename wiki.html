@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopédia | Wiki of Greek Myths</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style-wiki.css">
+</head>
+<body>
+    <nav>
+        <a href="home.html">Início</a>
+        <a href="wiki.html" aria-current="page">Enciclopédia</a>
+        <a href="perfil.php">Perfil</a>
+    </nav>
+    <main>
+        <header>
+            <h1>Enciclopédia</h1>
+        </header>
+        <div class="filtros">
+            <label class="so-leitor" for="categoria">Categoria</label>
+            <select id="categoria">
+                <option value="todos">Todos</option>
+                <option value="gods">Deuses</option>
+                <option value="heroes">Heróis</option>
+                <option value="monsters">Monstros</option>
+                <option value="titans">Titãs</option>
+            </select>
+            <label class="so-leitor" for="busca">Buscar</label>
+            <input type="search" id="busca" placeholder="Buscar por nome ou descrição" autocomplete="off">
+        </div>
+        <p id="status" role="status"></p>
+        <div class="painel" id="painel">
+            <div>
+                <div id="lista"></div>
+                <button type="button" id="mais" hidden>Ver mais</button>
+            </div>
+            <aside id="lateral" hidden>
+                <div id="detalhe" class="cartao"></div>
+                <section id="chat" hidden>
+                    <h2 id="chat-titulo"></h2>
+                    <div id="mensagens" aria-live="polite"></div>
+                    <p id="chat-aviso" role="alert"></p>
+                    <form id="chat-form">
+                        <label class="so-leitor" for="chat-texto">Mensagem</label>
+                        <input type="text" id="chat-texto" maxlength="500" placeholder="Escreva sua mensagem" autocomplete="off">
+                        <button type="submit">Enviar</button>
+                    </form>
+                </section>
+            </aside>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

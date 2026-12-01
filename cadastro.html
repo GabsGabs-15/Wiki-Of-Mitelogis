@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style-cadastro.css">
 </head>
 <body>
-    <div> 
-        <h2> Crie vossa conta! </h2>
-     </div>
-     <form action="banco.php" method="get">
-        <input type="text" name="crieuso"><br></br>
-        <input type="email" name="e-mail"><br></br>
-        <input type="password" name="senha"><br></br>
-        <input type="password" name="repitasenha"><br></br>
-        <button type="submit">Crie sua conta</button>
-     </form>   
-    </body>
+    <main class="auth-painel">
+        <header>
+            <span class="emblema" aria-hidden="true">Α</span>
+            <h1>Crie vossa conta!</h1>
+        </header>
+        <form class="cartao" action="banco.php" method="post">
+            <label>Nome de usuário
+                <input type="text" name="usuario" required minlength="3" maxlength="50" autocomplete="username">
+            </label>
+            <label>E-mail
+                <input type="email" name="email" required maxlength="255" autocomplete="email">
+            </label>
+            <label>Senha
+                <input type="password" name="senha" required minlength="8" maxlength="72" autocomplete="new-password">
+                <small class="dica">Mínimo de 8 caracteres.</small>
+            </label>
+            <label>Repita a senha
+                <input type="password" name="repitasenha" required minlength="8" maxlength="72" autocomplete="new-password">
+            </label>
+            <button type="submit">Criar conta</button>
+        </form>
+        <div class="auth-rodape">
+            <p>Já ostentas uma conta?</p>
+            <a class="botao botao-secundario" href="login.html">Entrar</a>
+        </div>
+    </main>
+</body>
 </html>

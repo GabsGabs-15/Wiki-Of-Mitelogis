@@ -1,28 +1,25 @@
 <?php
 declare(strict_types=1);
 
-$host   = 'localhost';
-$dbname = 'meu_site';
-$dbuser = 'root';
-$dbpass = '';
+require __DIR__ . '/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    exit('Método não permitido.');
+    header('Location: cadastro.html');
+    exit;
 }
 
-$usuario     = trim($_POST['usuario'] ?? '');
-$email       = trim($_POST['email'] ?? '');
-$senha       = $_POST['senha'] ?? '';
-$repitasenha = $_POST['repitasenha'] ?? '';
+$usuario     = trim((string)($_POST['usuario'] ?? ''));
+$email       = mb_strtolower(trim((string)($_POST['email'] ?? '')));
+$senha       = (string)($_POST['senha'] ?? '');
+$repitasenha = (string)($_POST['repitasenha'] ?? '');
 
 $erros = [];
 
-if ($usuario === '' || mb_strlen($usuario) < 3 || mb_strlen($usuario) > 50) {
+if (mb_strlen($usuario) < 3 || mb_strlen($usuario) > 50) {
     $erros[] = 'O usuário deve ter entre 3 e 50 caracteres.';
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
     $erros[] = 'E-mail inválido.';
 }
 
@@ -30,34 +27,20 @@ if (strlen($senha) < 8) {
     $erros[] = 'A senha deve ter pelo menos 8 caracteres.';
 }
 
+if (strlen($senha) > 72) {
+    $erros[] = 'A senha deve ter no máximo 72 caracteres.';
+}
+
 if ($senha !== $repitasenha) {
     $erros[] = 'As senhas não conferem.';
 }
 
-if (!empty($erros)) {
-    http_response_code(400);
-    echo '<h3>Corrija os erros abaixo:</h3><ul>';
-    foreach ($erros as $erro) {
-        echo '<li>' . htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') . '</li>';
-    }
-    echo '</ul><a href="javascript:history.back()">Voltar</a>';
-    exit;
+if ($erros) {
+    resposta(400, 'Α', 'Corrija os erros', $erros, 'cadastro.html', 'Voltar ao cadastro');
 }
 
-
 try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $dbuser,
-        $dbpass,
-        [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]
-
-    );
-
-    $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
+    $pdo = conectar();
 
     $stmt = $pdo->prepare(
         'INSERT INTO usuarios (usuario, email, senha_hash)
@@ -67,9 +50,13 @@ try {
     $stmt->execute([
         ':usuario'    => $usuario,
         ':email'      => $email,
-        ':senha_hash' => $senhaHash,
+        ':senha_hash' => password_hash($senha, PASSWORD_DEFAULT),
     ]);
+} catch (PDOException $ex) {
+    if ($ex->getCode() === '23000') {
+        resposta(409, 'Α', 'Cadastro não concluído', ['Usuário ou e-mail já cadastrado.'], 'cadastro.html', 'Voltar ao cadastro');
+    }
+    resposta(500, 'Α', 'Cadastro não concluído', ['Não foi possível criar a conta. Tente novamente.'], 'cadastro.html', 'Voltar ao cadastro');
+}
 
-    echo '<h3>Conta criada com sucesso!</h3>';
-    echo '<p>Bem-vindo(a), ' . htmlspecialchars($usuario, ENT_QUOTES, 'UTF-8') . '!</p>';
-};
+resposta(201, 'Α', 'Conta criada!', ['Bem-vindo(a), ' . $usuario . '!'], 'login.html', 'Entrar');

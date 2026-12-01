@@ -1,0 +1,73 @@
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body > nav { align-self: stretch; }
+
+.topo {
+  padding-top: clamp(1rem, 6vh, 4rem);
+  text-align: center;
+}
+.topo h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  letter-spacing: .1em;
+}
+.topo::after {
+  content: "";
+  display: block;
+  width: min(100%, 18rem);
+  height: 18px;
+  margin: 1.5rem auto 0;
+  background: var(--meandro) center / auto 18px repeat-x;
+  background-repeat: space;
+}
+.subtitulo {
+  max-width: none;
+  margin: 1.5rem 0 3rem;
+  font: italic 400 1.6rem/1.4 var(--texto);
+  color: var(--marmore-suave);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 46rem);
+  text-align: center;
+}
+
+.boas-vindas { width: 100%; padding: 2.75rem 2.25rem; }
+.boas-vindas h2 { font-size: 1.5rem; }
+.boas-vindas p { margin: 0 auto; text-align: left; hyphens: auto; }
+
+.inscricao {
+  width: 100%;
+  max-width: none;
+  margin: 3.5rem 0;
+  padding: 1.25rem 1rem;
+  border-block: 1px solid var(--bronze);
+  font: italic 400 1.7rem/1.4 var(--texto);
+}
+
+.escrituras {
+  padding: .8rem 2rem;
+  font-family: var(--titulo);
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+body > footer {
+  width: min(100%, 46rem);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(168, 120, 47, .5);
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--marmore-suave);
+}
+
+@media (max-width: 36rem) {
+  .boas-vindas { padding: 2rem 1.5rem; }
+}

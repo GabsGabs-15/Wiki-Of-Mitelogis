@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style-login.css">
 </head>
 <body>
-    <div>
-        <h2> Login </h2>
-    </div>
-    <div> 
-        <input type="text" name="nome"><br></br>
-        <input type="email" name="e-mail"><br></br>
-        <input type="password" name="senha"><br></br>
-        <button type="submit">Entrar</button>        
-    </div>
-    <div>
-        <h3> Não ostentas uma conta? passes a ostentar: </h3>
-        <button type="submit">Crie vossa conta!</button>   
-    </div>
-    
+    <main class="auth-painel">
+        <header>
+            <span class="emblema" aria-hidden="true">Ω</span>
+            <h1>Login</h1>
+        </header>
+        <form class="cartao" action="login2.php" method="post">
+            <label>E-mail
+                <input type="email" name="email" required maxlength="255" autocomplete="email">
+            </label>
+            <label>Senha
+                <input type="password" name="senha" required autocomplete="current-password">
+            </label>
+            <button type="submit">Entrar</button>
+        </form>
+        <div class="auth-rodape">
+            <p>Não ostentas uma conta? Passes a ostentar:</p>
+            <a class="botao botao-secundario" href="cadastro.html">Crie vossa conta!</a>
+        </div>
+    </main>
 </body>
 </html>
